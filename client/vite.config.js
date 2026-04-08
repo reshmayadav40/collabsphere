@@ -10,14 +10,16 @@ export default defineConfig({
       '/api': {
         target: 'https://collabsphere-1-jqdn.onrender.com',
         changeOrigin: true,
-        secure: false, // Helps in some network/dev environments
-        timeout: 60000, // Increase timeout to 60s
+        secure: false,
+        rewrite: (path) => path,
+        timeout: 60000,
         proxyTimeout: 60000,
       },
       '/uploads': {
         target: 'https://collabsphere-1-jqdn.onrender.com',
         changeOrigin: true,
         secure: false,
+        rewrite: (path) => path,
         timeout: 60000,
         proxyTimeout: 60000,
       },
