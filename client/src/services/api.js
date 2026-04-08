@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: "https://collabsphere-2-q25n.onrender.com/api",
 });
 
 // 👉 Request interceptor – attach JWT automatically

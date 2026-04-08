@@ -63,7 +63,7 @@ function FilesTab({ projectId }) {
         if (fileRes.status === 404) {
             console.log("File not on live server, trying local fallback...");
             try {
-                const localRes = await fetch(`http://localhost:5000/${file.path}`);
+                const localRes = await fetch(`https://collabsphere-2-q25n.onrender.com/${file.path}`);
                 if (localRes.ok) {
                     content = await localRes.text();
                 } else {

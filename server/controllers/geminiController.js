@@ -7,10 +7,17 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 // 🔥 MULTI MODEL LIST (fallback system)
 const MODELS = [
   "gemini-1.5-flash",
+  "gemini-1.5-flash-8b",
   "gemini-1.5-pro",
+  "gemini-2.0-flash-exp",
+  "gemini-1.0-pro",
 ];
 // Helper function (tries multiple models)
 const generateWithFallback = async (prompt) => {
+  if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === "undefined") {
+    throw new Error("GEMINI_API_KEY is missing from server environment variables.");
+  }
+
   let lastError;
 
   for (const modelName of MODELS) {
@@ -48,7 +55,13 @@ const explainContent = async (req, res) => {
     res.json({ explanation: text });
   } catch (error) {
     console.error("Gemini API Error:", error);
-    res.status(500).json({ message: "Failed to generate explanation from AI" });
+    // Return a more helpful message to the frontend for debugging
+    const errorMsg = error.message || "Unknown AI error";
+    res.status(500).json({ 
+        message: "AI Explanation Failed", 
+        error: errorMsg,
+        suggestion: errorMsg.includes("API_KEY") ? "Check GEMINI_API_KEY in Render Env Vars" : "Try again in a few seconds"
+    });
   }
 };
 
@@ -68,7 +81,12 @@ const suggestImprovements = async (req, res) => {
     res.json({ suggestions: text });
   } catch (error) {
     console.error("Gemini API Error:", error);
-    res.status(500).json({ message: "Failed to generate suggestions from AI" });
+    const errorMsg = error.message || "Unknown AI error";
+    res.status(500).json({ 
+        message: "AI Suggestions Failed", 
+        error: errorMsg,
+        suggestion: errorMsg.includes("API_KEY") ? "Check GEMINI_API_KEY in Render Env Vars" : "Try again in a few seconds"
+    });
   }
 };
 
@@ -88,9 +106,12 @@ const generateDocs = async (req, res) => {
     res.json({ documentation: text });
   } catch (error) {
     console.error("Gemini API Error:", error);
-    res
-      .status(500)
-      .json({ message: "Failed to generate documentation from AI" });
+    const errorMsg = error.message || "Unknown AI error";
+    res.status(500).json({ 
+        message: "AI Documentation Failed", 
+        error: errorMsg,
+        suggestion: errorMsg.includes("API_KEY") ? "Check GEMINI_API_KEY in Render Env Vars" : "Try again in a few seconds"
+    });
   }
 };
 
@@ -111,11 +132,13 @@ Features: ${features || "Standard features"}
 
     res.json({ readme: text });
   } catch (error) {
-    console.log("FULL GEMINI ERROR:", error);
-    console.log("ERROR MESSAGE:", error.message);
-    console.log("ERROR STACK:", error.stack);
     console.error("Gemini API Error:", error);
-    res.status(500).json({ message: "Failed to generate README from AI" });
+    const errorMsg = error.message || "Unknown AI error";
+    res.status(500).json({ 
+        message: "AI README Failed", 
+        error: errorMsg,
+        suggestion: errorMsg.includes("API_KEY") ? "Check GEMINI_API_KEY in Render Env Vars" : "Try again in a few seconds"
+    });
   }
 };
 

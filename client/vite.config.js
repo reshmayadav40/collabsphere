@@ -8,7 +8,7 @@ export default defineConfig({
     proxy: {
       // Proxy all /api requests to the Render backend (fixes CORS in local dev)
       '/api': {
-        target: 'https://collabsphere-1-jqdn.onrender.com',
+        target: 'https://collabsphere-2-q25n.onrender.com',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path,
@@ -16,7 +16,7 @@ export default defineConfig({
         proxyTimeout: 60000,
       },
       '/uploads': {
-        target: 'https://collabsphere-1-jqdn.onrender.com',
+        target: 'https://collabsphere-2-q25n.onrender.com',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path,
