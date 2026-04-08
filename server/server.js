@@ -1,4 +1,4 @@
-require("dotenv").config();
+require("dotenv").config({ override: true });
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
@@ -14,7 +14,7 @@ const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-console.log("KEY CHECK:", process.env.GEMINI_API_KEY);
+// console.log("KEY CHECK:", process.env.GEMINI_API_KEY);
 // Connect to MongoDB
 connectDB()
   .then(() => console.log("Database connected successfully"))

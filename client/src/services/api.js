@@ -1,8 +1,7 @@
-
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://collabsphere-2-q25n.onrender.com/api",
+  baseURL: "/api",
 });
 
 // 👉 Request interceptor – attach JWT automatically
@@ -16,7 +15,11 @@ api.interceptors.request.use(
       user = null;
     }
 
-    config.headers = config.headers || {};
+    // 🛡️ INSURANCE POLICY: Force all URLs to be relative to avoid CORS blocks
+    if (config.url && config.url.includes("onrender.com")) {
+      config.url = config.url.split("/api/")[1] || config.url;
+      if (!config.url.startsWith("/")) config.url = "/" + config.url;
+    }
 
     if (user?.token) {
       config.headers.Authorization = `Bearer ${user.token}`;
