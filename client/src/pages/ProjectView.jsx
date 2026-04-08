@@ -3,7 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 
-const BASE_URL = 'https://collabsphere-1-jqdn.onrender.com';
+// use relative paths so Vercel/Proxy handles the routing
+const BASE_URL = ''; 
 
 // ─── Helper ──────────────────────────────────────────────────────────
 function getFileIcon(mimetype = '', name = '') {

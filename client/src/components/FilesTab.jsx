@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 
-const BASE_URL = 'https://collabsphere-1-jqdn.onrender.com';
+const BASE_URL = '';
 
 function FilesTab({ projectId }) {
   const [files, setFiles] = useState([]);
