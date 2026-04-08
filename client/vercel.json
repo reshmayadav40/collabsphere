@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://collabsphere-k8qd.onrender.com/api/:path*"
+      "destination": "https://collabsphere-1-jqdn.onrender.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://collabsphere-k8qd.onrender.com/uploads/:path*"
+      "destination": "https://collabsphere-1-jqdn.onrender.com/uploads/:path*"
     },
     {
       "source": "/(.*)",

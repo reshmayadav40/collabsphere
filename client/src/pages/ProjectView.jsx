@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 
-const BASE_URL = 'https://collabsphere-k8qd.onrender.com';
+const BASE_URL = 'https://collabsphere-1-jqdn.onrender.com';
 
 // ─── Helper ──────────────────────────────────────────────────────────
 function getFileIcon(mimetype = '', name = '') {
@@ -964,7 +964,7 @@ function ProjectView() {
                     const token = userStr ? JSON.parse(userStr).token : '';
                     // Sanitize name for terminal compatibility (remove all special characters)
                     const projectName = project.name.replace(/[^a-zA-Z0-9]/g, '_');
-                    const cmd = `curl -L -H "Authorization: Bearer ${token}" https://collabsphere-k8qd.onrender.com/api/files/download/project/${project._id} -o ${projectName}.zip && unzip ${projectName}.zip -d ${projectName} && rm ${projectName}.zip && cd ${projectName} && code .`;
+                    const cmd = `curl -L -H "Authorization: Bearer ${token}" https://collabsphere-1-jqdn.onrender.com/api/files/download/project/${project._id} -o ${projectName}.zip && unzip ${projectName}.zip -d ${projectName} && rm ${projectName}.zip && cd ${projectName} && code .`;
                     navigator.clipboard.writeText(cmd);
                     alert('🚀 Proper Clone Command Copied!\n\nThis command uses your secure session token to download your private files and unzip them into a project folder.\n\n⚠️ DO NOT share this command with others.');
                   }}
