@@ -15,7 +15,7 @@ export default defineConfig({
         proxyTimeout: 60000,
       },
       '/uploads': {
-        target: 'https://collasphere.onrender.com',
+        target: 'https://collabsphere-k8qd.onrender.com',
         changeOrigin: true,
         secure: false,
         timeout: 60000,
