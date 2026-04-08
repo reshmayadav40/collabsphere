@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 
-const BASE_URL = 'https://collasphere.onrender.com';
+const BASE_URL = 'https://collabsphere-k8qd.onrender.com';
 
 // ─── Helper ──────────────────────────────────────────────────────────
 function getFileIcon(mimetype = '', name = '') {
