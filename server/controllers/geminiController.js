@@ -6,12 +6,11 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 // 🔥 MULTI MODEL LIST (fallback system)
 const MODELS = [
-  "gemini-1.5-flash",
-  "gemini-1.5-flash-8b",
+  "gemini-2.5-flash",
   "gemini-1.5-pro",
-  "gemini-2.0-flash-exp",
-  "gemini-1.0-pro",
+  "gemini-pro",
 ];
+
 // Helper function (tries multiple models)
 const generateWithFallback = async (prompt) => {
   if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === "undefined") {
@@ -22,14 +21,14 @@ const generateWithFallback = async (prompt) => {
 
   for (const modelName of MODELS) {
     try {
+      console.log(`Trying AI model: ${modelName}...`);
       const model = genAI.getGenerativeModel({ model: modelName });
-
       const result = await model.generateContent(prompt);
       const response = await result.response;
       return response.text(); // success
     } catch (err) {
       lastError = err;
-      console.warn(`Model failed: ${modelName}`);
+      console.warn(`Model ${modelName} failed:`, err.message || err);
     }
   }
 

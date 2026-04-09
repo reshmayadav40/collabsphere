@@ -16,7 +16,7 @@ api.interceptors.request.use(
     }
 
     // 🛡️ INSURANCE POLICY: Force all URLs to be relative to avoid CORS blocks
-    if (config.url && config.url.includes("onrender.com")) {
+    if (config.url && config.url.includes("https://collabsphere-4-4n28.onrender.com")) {
       config.url = config.url.split("/api/")[1] || config.url;
       if (!config.url.startsWith("/")) config.url = "/" + config.url;
     }
